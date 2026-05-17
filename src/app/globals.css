@@ -55,6 +55,29 @@
   --transition-base: 200ms ease;
 }
 
+.light-theme {
+  --surface-0: #f8fafc;
+  --surface-1: #ffffff;
+  --surface-2: #f1f5f9;
+  --surface-3: #e2e8f0;
+  --surface-elevated: #ffffff;
+
+  --border-default: #cbd5e1;
+  --border-subtle: #e2e8f0;
+
+  --accent-muted: rgba(37, 99, 235, 0.08);
+  --accent-subtle: rgba(37, 99, 235, 0.04);
+
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-tertiary: #64748b;
+  --text-disabled: #94a3b8;
+
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 8px 24px rgba(15, 23, 42, 0.12);
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -302,4 +325,9 @@ body {
   border-radius: var(--radius-md) !important;
   box-shadow: var(--shadow-lg) !important;
   padding: 10px 14px !important;
+}
+
+/* Smooth global transition for theme toggle */
+body, main, header, aside, .panel, .sidebar, .navbar, .kpi-card, .btn, .chip, .search-input, .custom-select, .d3-tooltip, .active-filters {
+  transition: background-color var(--transition-base), border-color var(--transition-base), color var(--transition-base), box-shadow var(--transition-base);
 }

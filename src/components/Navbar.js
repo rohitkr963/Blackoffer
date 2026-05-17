@@ -1,6 +1,6 @@
 'use client';
 import { useState, useEffect } from 'react';
-import { Menu, Bell, User, RefreshCw, Search, X } from 'lucide-react';
+import { Menu, Bell, User, RefreshCw, Search, X, Sun, Moon } from 'lucide-react';
 import './Navbar.css';
 
 export default function Navbar({
@@ -10,6 +10,8 @@ export default function Navbar({
   searchQuery,
   onSearchChange,
   insights,
+  theme,
+  onToggleTheme,
 }) {
   const [showNotifications, setShowNotifications] = useState(false);
   const [notifications, setNotifications] = useState([]);
@@ -115,6 +117,15 @@ export default function Navbar({
           <span className="status-dot" aria-hidden="true" />
           <span>Live data</span>
         </div>
+
+        <button
+          type="button"
+          className="btn-icon"
+          onClick={onToggleTheme}
+          aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+        >
+          {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
+        </button>
 
         <button
           type="button"

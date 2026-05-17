@@ -58,22 +58,22 @@ export default function D3Map({ data, loading }) {
       .append('circle')
       .attr('r', (d) => d.r)
       .attr('fill', (d) => colorScale(d.data.intensity))
-      .attr('stroke', '#2a3347')
+      .attr('stroke', 'var(--border-default)')
       .attr('stroke-width', 1)
       .on('mouseover', (event, d) => {
-        d3.select(event.currentTarget).attr('stroke', '#60a5fa').attr('stroke-width', 2);
+        d3.select(event.currentTarget).attr('stroke', 'var(--accent)').attr('stroke-width', 2);
 
         tooltip
           .style('opacity', 1)
           .html(
-            `<div style="font-weight:600;margin-bottom:6px;color:#f1f3f7">${d.data.name}</div>` +
+            `<div style="font-weight:600;margin-bottom:6px;color:var(--text-primary)">${d.data.name}</div>` +
               `<div style="display:flex;justify-content:space-between;gap:16px;margin-bottom:2px">` +
-              `<span style="color:#9aa3b5">Records</span>` +
-              `<span style="font-weight:600;color:#f1f3f7">${d.data.actualValue}</span>` +
+              `<span style="color:var(--text-secondary)">Records</span>` +
+              `<span style="font-weight:600;color:var(--text-primary)">${d.data.actualValue}</span>` +
               `</div>` +
               `<div style="display:flex;justify-content:space-between;gap:16px">` +
-              `<span style="color:#9aa3b5">Avg intensity</span>` +
-              `<span style="font-weight:600;color:#f1f3f7">${d.data.intensity.toFixed(1)}</span>` +
+              `<span style="color:var(--text-secondary)">Avg intensity</span>` +
+              `<span style="font-weight:600;color:var(--text-primary)">${d.data.intensity.toFixed(1)}</span>` +
               `</div>`
           )
           .style('left', `${event.pageX + 12}px`)
@@ -85,7 +85,7 @@ export default function D3Map({ data, loading }) {
           .style('top', `${event.pageY - 28}px`);
       })
       .on('mouseout', (event) => {
-        d3.select(event.currentTarget).attr('stroke', '#2a3347').attr('stroke-width', 1);
+        d3.select(event.currentTarget).attr('stroke', 'var(--border-default)').attr('stroke-width', 1);
         tooltip.style('opacity', 0);
       });
 
@@ -104,7 +104,7 @@ export default function D3Map({ data, loading }) {
       .attr('text-anchor', 'middle')
       .attr('font-size', (d) => `${Math.min(11, d.r / 3)}px`)
       .attr('font-weight', '500')
-      .attr('fill', '#e2e8f0')
+      .attr('fill', 'var(--text-primary)')
       .style('pointer-events', 'none');
 
     return () => {

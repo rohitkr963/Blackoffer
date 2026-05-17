@@ -47,6 +47,29 @@ export default function Dashboard() {
   const [loading, setLoading] = useState(true);
   const [refreshKey, setRefreshKey] = useState(0);
 
+  const [theme, setTheme] = useState('dark');
+
+  useEffect(() => {
+    const savedTheme = localStorage.getItem('dashboard-theme') || 'dark';
+    setTheme(savedTheme);
+    if (savedTheme === 'light') {
+      document.documentElement.classList.add('light-theme');
+    } else {
+      document.documentElement.classList.remove('light-theme');
+    }
+  }, []);
+
+  const toggleTheme = () => {
+    const nextTheme = theme === 'dark' ? 'light' : 'dark';
+    setTheme(nextTheme);
+    localStorage.setItem('dashboard-theme', nextTheme);
+    if (nextTheme === 'light') {
+      document.documentElement.classList.add('light-theme');
+    } else {
+      document.documentElement.classList.remove('light-theme');
+    }
+  };
+
   const [kpis, setKpis] = useState(null);
   const [insights, setInsights] = useState([]);
   const [intensityData, setIntensityData] = useState(null);
@@ -226,6 +249,8 @@ export default function Dashboard() {
           searchQuery={searchQuery}
           onSearchChange={setSearchQuery}
           insights={insights}
+          theme={theme}
+          onToggleTheme={toggleTheme}
         />
 
         <div className="main-scroll">

@@ -56,7 +56,7 @@ export const chartOptions = {
   plugins: {
     legend: {
       labels: {
-        color: '#9aa3b5',
+        color: '#64748b', // Slate-500, visible and elegant in both themes
         font: chartFont,
         boxWidth: 10,
         boxHeight: 10,
@@ -65,10 +65,10 @@ export const chartOptions = {
       },
     },
     tooltip: {
-      backgroundColor: '#222a3b',
-      titleColor: '#f1f3f7',
-      bodyColor: '#9aa3b5',
-      borderColor: '#2a3347',
+      backgroundColor: '#0f172a', // High-contrast premium dark tooltip
+      titleColor: '#f8fafc',
+      bodyColor: '#94a3b8',
+      borderColor: '#334155',
       borderWidth: 1,
       padding: 12,
       cornerRadius: 6,
@@ -80,11 +80,11 @@ export const chartOptions = {
     x: {
       border: { display: false },
       grid: {
-        color: 'rgba(42, 51, 71, 0.6)',
+        color: 'rgba(100, 116, 139, 0.12)', // Subtle adaptive grid lines
         drawTicks: false,
       },
       ticks: {
-        color: '#6b7289',
+        color: '#64748b', // Elegant slate ticks text
         font: chartFont,
         padding: 8,
       },
@@ -92,11 +92,11 @@ export const chartOptions = {
     y: {
       border: { display: false },
       grid: {
-        color: 'rgba(42, 51, 71, 0.6)',
+        color: 'rgba(100, 116, 139, 0.12)', // Subtle adaptive grid lines
         drawTicks: false,
       },
       ticks: {
-        color: '#6b7289',
+        color: '#64748b', // Elegant slate ticks text
         font: chartFont,
         padding: 8,
       },
